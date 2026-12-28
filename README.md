@@ -1,5 +1,7 @@
 # ToolVane
 
+<a href="https://www.producthunt.com/products/toolvane?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-toolvane" target="_blank" rel="noopener noreferrer"><img alt="ToolVane - Git-based directory of 180+ free &amp; open-source dev tools | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1388003&amp;theme=light&amp;t=1798481738020"></a>
+
 **ToolVane** ([vane.toolsaid.com](https://vane.toolsaid.com)) is a fast, zero-database, Git-based open-source tool directory. Developers and makers submit tools via GitHub Pull Requests, and a zero-dependency Go Static Site Generator (SSG) compiles all tool JSON files into static HTML pages, SEO assets, and an instant client-side search index ready for Cloudflare Pages.
 
 ## Features
