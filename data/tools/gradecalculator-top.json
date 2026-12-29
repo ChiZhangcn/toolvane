@@ -1,0 +1,20 @@
+{
+  "name": "GradeCalculator.top",
+  "slug": "gradecalculator-top",
+  "url": "https://gradecalculator.top/final-grade-calculator",
+  "tagline": "26 free client-side grade, final exam, EZ grader, curve, and university GPA calculators with no sign-up.",
+  "description": "GradeCalculator.top provides 26 real-time browser calculators for students and teachers, covering weighted course grades, final exam score targets, EZ grader charts, grade curves, and 8 official university registrar GPA rule sets (including UC, UT Austin, and UMich). All calculations run locally in the browser with no cookies or account required.",
+  "category": "Education",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "education",
+    "grade-calculator",
+    "gpa",
+    "students",
+    "teachers"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-28"
+}
