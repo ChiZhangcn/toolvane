@@ -6,13 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "approved = merge all approved PRs; fast-track-verified = merge CI fast-track+verified PRs; cleanup-branches = delete stale tool/* branches"
+        description: "approved = merge all approved PRs; fast-track-verified = merge CI fast-track+verified PRs; triage-open = label & comment Star/Badge/Policy status on all open PRs; cleanup-branches = delete stale tool/* branches"
         required: true
         default: approved
         type: choice
         options:
           - approved
           - fast-track-verified
+          - triage-open
           - cleanup-branches
 
 permissions:

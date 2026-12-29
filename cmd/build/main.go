@@ -39,6 +39,17 @@ var (
 		"Open Source": true,
 		"Paid":        true,
 	}
+	validCategories = map[string]bool{
+		"Developer Tools":    true,
+		"Productivity":       true,
+		"Design":             true,
+		"AI & ML":            true,
+		"Utilities":          true,
+		"DevOps":             true,
+		"Analytics":          true,
+		"Security & Privacy": true,
+		"Education":          true,
+	}
 )
 
 // Tool represents a single tool entry stored in data/tools/<slug>.json
@@ -1709,6 +1720,8 @@ func decodeAndValidateToolFile(path, filename, baseURL string) (Tool, []string) 
 	catSlug := slugify(tool.Category)
 	if tool.Category == "" || catSlug == "" {
 		errs = append(errs, "category must be a non-empty string with alphanumeric characters")
+	} else if !validCategories[tool.Category] {
+		errs = append(errs, fmt.Sprintf("category %q must be one of: AI & ML, Analytics, Design, Developer Tools, DevOps, Education, Productivity, Security & Privacy, Utilities", tool.Category))
 	}
 
 	if len(tool.Tags) < 1 || len(tool.Tags) > 6 {

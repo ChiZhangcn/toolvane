@@ -2133,10 +2133,33 @@
     });
   }
 
+  function initProductHuntLaunchBanner() {
+    var banner = document.getElementById("ph-launch-banner");
+    if (!banner) return;
+    var start = Date.parse("2027-01-06T08:01:00Z");
+    var end = Date.parse("2027-01-07T08:01:00Z");
+    var now = Date.now();
+    if (now < start || now >= end) return;
+    try {
+      if (window.localStorage.getItem("toolvane_ph_banner_dismissed") === "1") return;
+    } catch (_) {}
+    banner.classList.remove("hidden");
+    var closeBtn = document.getElementById("ph-launch-banner-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        banner.classList.add("hidden");
+        try {
+          window.localStorage.setItem("toolvane_ph_banner_dismissed", "1");
+        } catch (_) {}
+      });
+    }
+  }
+
   var booted = false;
   function boot() {
     if (booted) return;
     booted = true;
+    initProductHuntLaunchBanner();
     initThemeToggle();
     initMobileMenu();
     initCopyButtons();

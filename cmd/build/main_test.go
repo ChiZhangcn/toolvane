@@ -635,12 +635,11 @@ func TestValidationRejectsInvalidInputs(t *testing.T) {
 			wantError: "tags must contain between 1 and 6 items",
 		},
 		{
-			name: "category slug collision",
+			name: "unsupported category",
 			files: map[string]string{
-				"tool-one.json": validTool("tool-one", "Dev Tools"),
-				"tool-two.json": validTool("tool-two", "Dev-Tools"),
+				"tool-one.json": validTool("tool-one", "Web Utilities"),
 			},
-			wantError: "collides on slug",
+			wantError: "must be one of",
 		},
 		{
 			name: "too many alternatives_to items",
