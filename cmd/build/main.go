@@ -79,6 +79,27 @@ type Tool struct {
 	ActiveRepo       bool              `json:"-"`
 }
 
+// OutboundRel returns "noopener noreferrer" (dofollow) for Verified or Featured tools,
+// and "nofollow noopener noreferrer" for unverified listings.
+func (t Tool) OutboundRel() string {
+	if t.Verified || t.Featured {
+		return "noopener noreferrer"
+	}
+	return "nofollow noopener noreferrer"
+}
+
+func sortToolsByPriority(list []Tool) {
+	sort.Slice(list, func(i, j int) bool {
+		if list[i].Verified != list[j].Verified {
+			return list[i].Verified
+		}
+		if list[i].SubmittedAt != list[j].SubmittedAt {
+			return list[i].SubmittedAt > list[j].SubmittedAt
+		}
+		return strings.ToLower(list[i].Name) < strings.ToLower(list[j].Name)
+	})
+}
+
 // GitHubStat stores cached repository metrics from data/github-stats.json.
 type GitHubStat struct {
 	Stars     int    `json:"stars"`
@@ -2270,7 +2291,9 @@ func applyVerifiedBadges(verifiedPath string, tools []Tool, categories []Categor
 				categories[ci].Tools[ti].Verified = true
 			}
 		}
+		sortToolsByPriority(categories[ci].Tools)
 	}
+	sortToolsByPriority(tools)
 	return nil
 }
 

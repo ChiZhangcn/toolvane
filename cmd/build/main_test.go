@@ -835,3 +835,28 @@ func TestResolveDefaultLogo(t *testing.T) {
 		t.Errorf("non-github repo logo = %q, want domain favicon", got)
 	}
 }
+
+func TestOutboundRelAndVerifiedPriority(t *testing.T) {
+	if got := (Tool{Verified: true}).OutboundRel(); got != "noopener noreferrer" {
+		t.Errorf("verified OutboundRel = %q, want noopener noreferrer", got)
+	}
+	if got := (Tool{Featured: true}).OutboundRel(); got != "noopener noreferrer" {
+		t.Errorf("featured OutboundRel = %q, want noopener noreferrer", got)
+	}
+	if got := (Tool{}).OutboundRel(); got != "nofollow noopener noreferrer" {
+		t.Errorf("unverified OutboundRel = %q, want nofollow noopener noreferrer", got)
+	}
+
+	list := []Tool{
+		{Name: "NewUnverified", SubmittedAt: "2026-12-29", Verified: false},
+		{Name: "OldVerified", SubmittedAt: "2026-11-01", Verified: true},
+		{Name: "AlphaUnverified", SubmittedAt: "2026-12-29", Verified: false},
+	}
+	sortToolsByPriority(list)
+	if list[0].Name != "OldVerified" {
+		t.Errorf("expected verified tool first, got %q", list[0].Name)
+	}
+	if list[1].Name != "AlphaUnverified" {
+		t.Errorf("expected AlphaUnverified second, got %q", list[1].Name)
+	}
+}
