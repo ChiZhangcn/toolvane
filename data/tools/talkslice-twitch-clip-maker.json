@@ -1,0 +1,26 @@
+{
+  "name": "Twitch Clip Maker by TalkSlice",
+  "slug": "talkslice-twitch-clip-maker",
+  "url": "https://talkslice.com/twitch-clip-maker",
+  "tagline": "Clipped from full Twitch recordings up to 8 hours in your browser: captioned vertical shorts with camera on top, while your video stays local.",
+  "description": "Twitch Clip Maker by TalkSlice is a browser stream clipper that turns downloaded Twitch past broadcasts up to 8 hours into captioned vertical videos. Drop in an MP4, MKV, MOV or WebM file: the video stays on your computer; only extracted audio is sent for transcription, then deleted. It finds moments that work alone, like complete stories, strong opinions, chat answers, build-ups to a shout or laugh, and anything just before 'clip that'. Each clip gets a score, a reason, a title and captions. TalkSlice detects your facecam and stacks it above gameplay for 9:16 verticals, or choose game on top, camera in a frame or whole picture. Export watermark-free 1080p MP4 at up to 60 fps in 9:16, 1:1, 4:5 or 16:9, with 12 caption styles and 14 languages. Start free with 60 minutes once; paid plans start at $9 for 10 hours. For streamers making TikTok, Shorts and Reels clips; it listens to speech, so silent gameplay may be missed. https://talkslice.com/twitch-clip-maker",
+  "category": "AI & ML",
+  "pricing": "Freemium",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "twitch-clipping",
+    "stream-editing",
+    "video-clipping",
+    "ai-video",
+    "captions",
+    "creator-tools"
+  ],
+  "alternatives_to": [
+    "OpusClip",
+    "StreamLadder",
+    "Eklipse"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-28"
+}
