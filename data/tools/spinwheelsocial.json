@@ -1,0 +1,20 @@
+{
+  "name": "SpinWheelSocial",
+  "slug": "spinwheelsocial",
+  "url": "https://spinwheelsocial.com/wheel-of-names",
+  "tagline": "Free 3D random wheel spinner powered by Web Crypto CSPRNG with shareable links and OBS overlay mode.",
+  "description": "SpinWheelSocial is a browser-based 3D random name picker and giveaway wheel built on Web Crypto CSPRNG rejection sampling for unbiased draws. Includes procedural Web Audio ratchet sound effects, preset boards for classrooms and team standups, shareable wheel links, winner cards, and a transparent OBS browser source mode for livestreams.",
+  "category": "Productivity",
+  "pricing": "Free",
+  "open_source": false,
+  "repo_url": "",
+  "tags": [
+    "wheel-of-names",
+    "random-picker",
+    "classroom",
+    "obs",
+    "giveaway"
+  ],
+  "featured": false,
+  "submitted_at": "2026-12-28"
+}
